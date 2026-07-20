@@ -1,0 +1,151 @@
+import React, { useState } from 'react';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Text } from '../components/Typography';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Screen, Header, Card, SectionTitle, IconBadge, ProgressBar, Button } from '../components/ui';
+import { colors, spacing, radius, font, gradients } from '../theme/theme';
+import { wellness, wellnessTips, caregiver } from '../data/mockData';
+
+const moods = [
+  { emoji: '😀', label: 'Great', v: 5 },
+  { emoji: '🙂', label: 'Good', v: 4 },
+  { emoji: '😐', label: 'Okay', v: 3 },
+  { emoji: '😟', label: 'Low', v: 2 },
+  { emoji: '😫', label: 'Drained', v: 1 },
+];
+
+export default function WellnessScreen() {
+  const [mood, setMood] = useState<number | null>(null);
+  const [checkedIn, setCheckedIn] = useState(false);
+
+  const strainColor =
+    wellness.strainScore > 66 ? colors.warning : wellness.strainScore > 40 ? colors.info : colors.success;
+
+  return (
+    <Screen>
+      <Header title="Your Wellness" subtitle={`${caregiver.streakDays}-day check-in streak 🔥`} />
+
+      {/* Strain ring */}
+      <LinearGradient colors={gradients.wellness} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
+        <View style={styles.heroRow}>
+          <View style={styles.ring}>
+            <Text style={styles.ringNum}>{wellness.strainScore}</Text>
+            <Text style={styles.ringLbl}>/100</Text>
+          </View>
+          <View style={{ flex: 1, marginLeft: spacing.lg }}>
+            <Text style={styles.heroLabel}>Caregiver strain</Text>
+            <Text style={styles.heroValue}>{wellness.strainLabel}</Text>
+            <Text style={styles.heroNote}>
+              Based on sleep, workload, and check-ins from Apple Health.
+            </Text>
+          </View>
+        </View>
+      </LinearGradient>
+
+      {/* Daily check-in */}
+      <SectionTitle>Daily check-in</SectionTitle>
+      <Card>
+        {!checkedIn ? (
+          <>
+            <Text style={styles.checkQ}>How are you feeling today?</Text>
+            <View style={styles.moodRow}>
+              {moods.map((m) => (
+                <TouchableOpacity
+                  key={m.v}
+                  style={[styles.mood, mood === m.v && { backgroundColor: colors.wellnessSoft, borderColor: colors.wellness }]}
+                  onPress={() => setMood(m.v)}
+                >
+                  <Text style={{ fontSize: 26 }}>{m.emoji}</Text>
+                  <Text style={styles.moodLbl}>{m.label}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            <Button
+              label="Complete check-in"
+              color={colors.wellness}
+              icon="checkmark-circle"
+              onPress={() => setCheckedIn(true)}
+              style={{ marginTop: spacing.lg, opacity: mood ? 1 : 0.5 }}
+            />
+          </>
+        ) : (
+          <View style={styles.doneBox}>
+            <Ionicons name="checkmark-circle" size={40} color={colors.wellness} />
+            <Text style={styles.doneTitle}>Thanks for checking in 💚</Text>
+            <Text style={styles.doneSub}>
+              I noticed your energy is lower than usual. I've tailored today's suggestions to help you recharge.
+            </Text>
+          </View>
+        )}
+      </Card>
+
+      {/* Health metrics */}
+      <SectionTitle>This week</SectionTitle>
+      <View style={styles.metricRow}>
+        <MetricCard icon="moon" color={colors.coach} value={`${wellness.sleepHrs}h`} label="Avg sleep" sub={`goal ${wellness.sleepGoal}h`} progress={wellness.sleepHrs / wellness.sleepGoal} />
+        <MetricCard icon="heart" color={colors.emergency} value={`${wellness.restingHr}`} label="Resting HR" sub="bpm" progress={0.6} />
+      </View>
+      <View style={styles.metricRow}>
+        <MetricCard icon="list" color={colors.transport} value={`${wellness.tasksToday}`} label="Tasks today" sub={`avg ${wellness.tasksAvg}`} progress={wellness.tasksToday / 20} />
+        <MetricCard icon="trending-down" color={colors.wellness} value="7 days" label="Mood trend" sub="slightly low" progress={0.4} />
+      </View>
+
+      {/* AI recommendations */}
+      <SectionTitle>Recommended for you</SectionTitle>
+      {wellnessTips.map((t) => (
+        <Card key={t.id} style={styles.tip}>
+          <IconBadge icon={t.icon as any} color={t.accent} />
+          <View style={{ flex: 1, marginLeft: spacing.md }}>
+            <Text style={styles.tipTitle}>{t.title}</Text>
+            <Text style={styles.tipBody}>{t.body}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
+        </Card>
+      ))}
+    </Screen>
+  );
+}
+
+function MetricCard({ icon, color, value, label, sub, progress }: any) {
+  return (
+    <Card style={styles.metric}>
+      <View style={styles.metricTop}>
+        <IconBadge icon={icon} color={color} size={36} />
+        <Text style={styles.metricVal}>{value}</Text>
+      </View>
+      <Text style={styles.metricLabel}>{label}</Text>
+      <Text style={styles.metricSub}>{sub}</Text>
+      <View style={{ marginTop: spacing.sm }}>
+        <ProgressBar value={progress} color={color} />
+      </View>
+    </Card>
+  );
+}
+
+const styles = StyleSheet.create({
+  hero: { borderRadius: radius.lg, padding: spacing.lg, marginBottom: spacing.md },
+  heroRow: { flexDirection: 'row', alignItems: 'center' },
+  ring: { width: 88, height: 88, borderRadius: 44, borderWidth: 8, borderColor: 'rgba(255,255,255,0.35)', alignItems: 'center', justifyContent: 'center', flexDirection: 'row' },
+  ringNum: { color: '#fff', fontSize: 30, fontWeight: '900' },
+  ringLbl: { color: '#fff', opacity: 0.8, fontSize: font.small, marginLeft: 1, marginTop: 8 },
+  heroLabel: { color: '#fff', opacity: 0.9, fontSize: font.small, fontWeight: '600' },
+  heroValue: { color: '#fff', fontSize: font.h3, fontWeight: '800', marginTop: 2 },
+  heroNote: { color: '#fff', opacity: 0.85, fontSize: font.tiny, marginTop: 6, lineHeight: 15 },
+  checkQ: { fontSize: font.body, fontWeight: '700', color: colors.text, marginBottom: spacing.md },
+  moodRow: { flexDirection: 'row', justifyContent: 'space-between' },
+  mood: { alignItems: 'center', width: '18.5%', paddingVertical: spacing.sm, borderRadius: radius.md, borderWidth: 1.5, borderColor: colors.border },
+  moodLbl: { fontSize: font.tiny, color: colors.textMuted, marginTop: 4 },
+  doneBox: { alignItems: 'center', paddingVertical: spacing.sm },
+  doneTitle: { fontSize: font.h3, fontWeight: '700', color: colors.text, marginTop: spacing.sm },
+  doneSub: { fontSize: font.body, color: colors.textMuted, textAlign: 'center', marginTop: 6, lineHeight: 20 },
+  metricRow: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md },
+  metric: { flex: 1 },
+  metricTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  metricVal: { fontSize: font.h2, fontWeight: '900', color: colors.text },
+  metricLabel: { fontSize: font.small, fontWeight: '700', color: colors.text, marginTop: spacing.sm },
+  metricSub: { fontSize: font.tiny, color: colors.textFaint, marginTop: 1 },
+  tip: { flexDirection: 'row', alignItems: 'center' },
+  tipTitle: { fontSize: font.body, fontWeight: '700', color: colors.text },
+  tipBody: { fontSize: font.small, color: colors.textMuted, marginTop: 2, lineHeight: 18 },
+});
