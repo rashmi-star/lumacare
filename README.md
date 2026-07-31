@@ -2,9 +2,9 @@
 
 **Lighting the Way for Every Caregiver.**
 
-LumaCare is an AI-powered caregiving companion for family caregivers of older adults and
-people with disabilities. This is a **React Native (Expo + TypeScript)** prototype with a
-complete, polished frontend running entirely on **mock data** — no backend required.
+LumaCare is a mobile caregiver-support prototype for family caregivers of older adults and
+people with disabilities. This is a **React Native (Expo + TypeScript)** frontend running
+entirely on **mock data**; it has no production backend or clinical deployment.
 
 ## Run it
 
@@ -25,19 +25,29 @@ Five bottom tabs (**Home · Care Plan · SOS · Wellness · Rides**) plus two de
 | Feature | What it does |
 |---|---|
 | 🏠 **Home** | AI daily brief, next-up task, live ride banner, and a toolkit grid linking to everything. |
-| ❤️ **Caregiver Wellness AI** | Strain score from sleep/workload/mood, daily mood check-in, health metrics, and tailored recharge tips. |
-| 🚑 **AI Emergency Response** | One-tap 911, patient responder info, consent-based alert to contacts with location, and voice-guided, step-by-step first aid (CPR, choking, falls, seizures) with a compression timer. |
+| ❤️ **Caregiver Wellness** | An illustrative strain screen based on sleep, workload, mood, and respite inputs, with input-quality checks and caregiver confirmation. It is not a diagnosis. |
+| 🚑 **Emergency-support concept** | Mock screens for an emergency call, responder information, contact alerts, and first-aid guidance. No emergency-service integration is implemented. |
 | 🥗 **AI Nutrition & Meal Planner** | Condition-aware meal plan (diabetes / hypertension / lactose-free), hydration tracker, smart substitutions, and an interactive grocery list. |
 | 📅 **AI Care Coordinator** | Medication tracker, daily schedule, appointments, voice/text observation log, and an AI "doctor-ready" visit summary with suggested questions. |
 | 🎓 **AI Care Coach** | Browsable, narrated lessons (transfers, dementia communication, bathing, feeding, med organization) with step-by-step guided mode. |
-| 🚗 **Transportation** *(added for caregivers)* | Live ride tracker, wheelchair-accessible booking, ride options (Uber Assist, Lyft, community carpool, Medicaid NEMT), auto-scheduling around appointments, saved places, and upcoming trips. |
+| 🚗 **Transportation concept** *(added for caregivers)* | Mock accessible-ride screens and scheduling flows; no transportation provider is integrated. |
+| 🧑‍🤝‍🧑 **Backup Care concept** *(added for caregivers)* | Mock screens show how a caregiver could review respite options after confirming a strain signal. No providers are integrated or bookable. |
+| 💰 **Financial Navigator concept** *(added for caregivers)* | Illustrative screening logic demonstrates transparent rule matching. It is not an eligibility determination, legal advice, or a benefits application service. |
+
+## Why LumaCare is different
+
+Hearth and Iconnect both organize the **care recipient's** information and safety. LumaCare exists
+for the **caregiver's own survival** — it's the one of the three built around the person doing the
+caregiving, not the person being cared for. Its current differentiators are a transparent,
+caregiver-confirmed strain check and concepts for respite and benefits navigation. Direct
+caregiver research, threshold calibration, partner integrations, and outcome testing remain
+future work.
 
 ## Why Transportation matters
 
 Getting a care recipient to appointments is one of the biggest hidden burdens for caregivers.
-LumaCare adds an accessible-first rides feature that auto-books wheelchair-friendly transport
-around the care schedule, offers low-cost community carpool and covered medical (NEMT)
-options, and notifies emergency contacts when a trip starts.
+LumaCare currently contains mock accessible-ride and scheduling screens. Provider integrations,
+coverage validation, booking, live tracking, and outcome testing are future work.
 
 ## Project structure
 

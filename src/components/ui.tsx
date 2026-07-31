@@ -57,7 +57,14 @@ export function Header({
   return (
     <View style={styles.header}>
       {onBack ? (
-        <TouchableOpacity onPress={onBack} hitSlop={10} style={styles.menuBtn} activeOpacity={0.6}>
+        <TouchableOpacity
+          onPress={onBack}
+          hitSlop={10}
+          style={styles.menuBtn}
+          activeOpacity={0.6}
+          accessibilityRole="button"
+          accessibilityLabel="Back"
+        >
           <Ionicons name="chevron-back" size={24} color={colors.text} />
         </TouchableOpacity>
       ) : null}
@@ -75,14 +82,19 @@ export function Card({
   children,
   style,
   onPress,
+  accessibilityLabel,
 }: {
   children: React.ReactNode;
   style?: StyleProp<ViewStyle>;
   onPress?: () => void;
+  accessibilityLabel?: string;
 }) {
   const Wrapper: any = onPress ? TouchableOpacity : View;
+  const interactiveProps = onPress
+    ? { activeOpacity: 0.85, accessibilityRole: 'button' as const, accessibilityLabel }
+    : {};
   return (
-    <Wrapper activeOpacity={0.85} onPress={onPress} style={[styles.card, style]}>
+    <Wrapper onPress={onPress} style={[styles.card, style]} {...interactiveProps}>
       {children}
     </Wrapper>
   );
@@ -126,6 +138,8 @@ export function Button({
     <TouchableOpacity
       activeOpacity={0.85}
       onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
       style={[
         styles.btn,
         {
@@ -137,7 +151,13 @@ export function Button({
       ]}
     >
       {icon ? (
-        <Ionicons name={icon} size={18} color={isSolid ? colors.white : color} style={{ marginRight: 8 }} />
+        <Ionicons
+          name={icon}
+          size={18}
+          color={isSolid ? colors.white : color}
+          style={{ marginRight: 8 }}
+          importantForAccessibility="no-hide-descendants"
+        />
       ) : null}
       <Text style={[styles.btnText, { color: isSolid ? colors.white : color }]}>{label}</Text>
     </TouchableOpacity>
@@ -145,8 +165,15 @@ export function Button({
 }
 
 export function IconBadge({ icon, color, size = 44 }: { icon: keyof typeof Ionicons.glyphMap; color: string; size?: number }) {
+  // Decorative in every current usage (always paired with adjacent label text)
+  // — hidden from the accessibility tree so it doesn't fragment into its own
+  // screen-reader stop next to the text that already carries the meaning.
   return (
-    <View style={[styles.iconBadge, { backgroundColor: color + '18', width: size, height: size, borderRadius: size / 3 }]}>
+    <View
+      style={[styles.iconBadge, { backgroundColor: color + '18', width: size, height: size, borderRadius: size / 3 }]}
+      accessible={false}
+      importantForAccessibility="no-hide-descendants"
+    >
       <Ionicons name={icon} size={size * 0.5} color={color} />
     </View>
   );

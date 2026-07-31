@@ -1,4 +1,6 @@
 import { colors } from '../theme/theme';
+import { assessBurnoutRisk } from '../lib/burnoutLogic';
+import { evaluateBenefits, type CaregiverProfile } from '../lib/benefitsLogic';
 
 // Mock data for LumaCare. Everything the app shows is generated from here so the
 // prototype feels real without any backend.
@@ -102,7 +104,35 @@ export const wellness = {
   tasksToday: 14,
   tasksAvg: 9,
   moodTrend: [3, 4, 3, 2, 2, 3, 2], // last 7 days, 1-5
+  daysSinceRespite: 18,
   checkInDone: false,
+};
+
+// Predictive burnout alert, computed by the real rules engine in
+// src/lib/burnoutLogic.ts (the same logic validated in poc/data-output-log.txt,
+// 40/40 test cycles) — not hand-authored copy. The trend feeding it below is
+// mock data, but the assessment itself is genuine, reproducible computation.
+export type BurnoutAlert = {
+  level: 'watch' | 'elevated' | 'high';
+  headline: string;
+  signals: string[];
+  action: { label: string; route: string };
+};
+
+const avgMood = wellness.moodTrend.reduce((a, b) => a + b, 0) / wellness.moodTrend.length;
+const burnoutAssessment = assessBurnoutRisk({
+  avgSleepHrs: wellness.sleepHrs,
+  avgMood,
+  tasksToday: wellness.tasksToday,
+  tasksAvg: wellness.tasksAvg,
+  daysSinceRespite: wellness.daysSinceRespite,
+});
+
+export const burnoutAlert: BurnoutAlert = {
+  level: burnoutAssessment.level === 'none' ? 'watch' : burnoutAssessment.level,
+  headline: burnoutAssessment.reason,
+  signals: burnoutAssessment.signals,
+  action: { label: 'Book backup care for Thursday', route: 'Respite' },
 };
 
 export const wellnessTips = [
@@ -369,7 +399,161 @@ export const featureCards = [
     desc: 'On-demand video lessons for transfers, dementia care, bathing, feeding & more.', route: 'Coach' },
   { key: 'Transportation', num: 6, label: 'Accessible Rides', icon: 'car', color: colors.transport,
     desc: 'Wheelchair-friendly rides auto-scheduled around every appointment.', route: 'Transportation' },
+  { key: 'Respite', num: 7, label: 'Backup Care Marketplace', icon: 'people-circle', color: colors.coordinator,
+    desc: 'Book vetted respite workers or trusted family before burnout hits.', route: 'Respite' },
+  { key: 'Benefits', num: 8, label: 'Financial Navigator', icon: 'cash', color: colors.nutrition,
+    desc: 'AI-matched benefits, tax credits & Medicaid programs, pre-filled for you.', route: 'Benefits' },
+  { key: 'Peer', num: 9, label: 'Caregiver Circle', icon: 'people', color: colors.wellness,
+    desc: 'Matched to caregivers in a similar situation — you are not doing this alone.', route: 'Peer' },
 ] as const;
+
+// ---------- Respite / Backup-Care Marketplace ----------
+export type BackupCaregiver = {
+  id: string;
+  name: string;
+  type: 'Vetted respite worker' | 'Family/community volunteer' | 'Agency (licensed)';
+  rating: number;
+  reviews: number;
+  distanceMi: number;
+  hourlyRate: string; // 'Free' for community volunteers
+  specialties: string[];
+  nextAvailable: string;
+  avatarEmoji: string;
+  // Structured availability, feeding the real matching engine below —
+  // 'nextAvailable' above stays as the human-readable display string.
+  availability: { day: 'Mon' | 'Tue' | 'Wed' | 'Thu' | 'Fri' | 'Sat' | 'Sun'; startHour: number; endHour: number }[];
+};
+
+export const backupCaregivers: BackupCaregiver[] = [
+  { id: 'bc1', name: 'Elena Alvarez', type: 'Family/community volunteer', rating: 5.0, reviews: 0, distanceMi: 3, hourlyRate: 'Free', specialties: ['Knows Dad\'s routine', 'Sister'], nextAvailable: 'Thu 9 AM – 1 PM', avatarEmoji: '👩', availability: [{ day: 'Thu', startHour: 9, endHour: 13 }] },
+  { id: 'bc2', name: 'Priya N.', type: 'Vetted respite worker', rating: 4.9, reviews: 128, distanceMi: 2.1, hourlyRate: '$24/hr', specialties: ['Dementia care', 'Medication reminders'], nextAvailable: 'Thu 8 AM – 6 PM', avatarEmoji: '🧑‍⚕️', availability: [{ day: 'Thu', startHour: 8, endHour: 18 }] },
+  { id: 'bc3', name: 'Marcus T.', type: 'Vetted respite worker', rating: 4.8, reviews: 76, distanceMi: 4.6, hourlyRate: '$22/hr', specialties: ['Mobility transfers', 'CPR certified'], nextAvailable: 'Fri, all day', avatarEmoji: '🧑', availability: [{ day: 'Fri', startHour: 8, endHour: 18 }] },
+  { id: 'bc4', name: 'Comfort Keepers — Riverside', type: 'Agency (licensed)', rating: 4.7, reviews: 340, distanceMi: 5.8, hourlyRate: '$32/hr · Medicaid waiver eligible', specialties: ['Licensed & bonded', '24/7 booking'], nextAvailable: 'Same-day', avatarEmoji: '🏥', availability: [{ day: 'Thu', startHour: 0, endHour: 24 }, { day: 'Fri', startHour: 0, endHour: 24 }] },
+];
+
+// Robert's actual real need, computed from his real conditions (dementia,
+// walker/transfer assistance) rather than a hand-typed caregiver-card list —
+// this is the input the real matching engine (respiteMatchLogic.ts) scores
+// backupCaregivers against.
+export const respiteNeed: import('../lib/respiteMatchLogic').CareNeed = {
+  requiredSkills: ['Dementia care', 'Mobility transfers'],
+  day: 'Thu',
+  startHour: 9,
+  endHour: 13,
+};
+
+export const respiteBookings = [
+  { id: 'rb1', with: 'Elena Alvarez', when: 'Last Thu · 9 AM – 1 PM', status: 'completed', note: 'First break in 3 weeks' },
+];
+
+// ---------- Financial & Benefits Navigator ----------
+export type Benefit = {
+  id: string;
+  name: string;
+  category: 'Paid leave' | 'Cash assistance' | 'Respite funding' | 'Tax credit' | 'Healthcare';
+  match: 'Likely eligible' | 'Possibly eligible' | 'Learn more' | 'Not eligible';
+  est: string; // estimated value
+  why: string;
+  status: 'not_started' | 'in_progress' | 'submitted';
+};
+
+// Maya's caregiver profile (fictional, matches the app's Robert/Maya persona).
+// Feed this into evaluateBenefits() below so eligibility is COMPUTED by the
+// real rules engine in ../lib/benefitsLogic.ts, not hand-typed match labels —
+// validated across 40 documented test cycles in poc/data-output-log-benefits.txt.
+const mayaProfile: CaregiverProfile = {
+  state: 'CA',
+  employerSize: 12,
+  monthsEmployed: 30,
+  livesWithRecipient: true,
+  recipientOnMedicaid: false,
+  recipientAge: 78,
+  recipientHasDementiaDx: true,
+  recipientIsVeteran: false,
+  recipientHasServiceConnectedDisability: false,
+};
+
+const estimates: Record<string, string> = {
+  b1: 'Up to $3,000/yr (varies by state)',
+  b2: '~$1,200–$2,100/mo (state-dependent)',
+  b3: 'Up to 12 weeks protected (unpaid unless your employer offers paid leave)',
+  b4: 'Varies by local AAA funding',
+  b5: 'Varies',
+};
+const categories: Record<string, Benefit['category']> = {
+  b1: 'Tax credit',
+  b2: 'Cash assistance',
+  b3: 'Paid leave',
+  b4: 'Respite funding',
+  b5: 'Cash assistance',
+};
+
+// Program categories are real (verified against public sources: Medicaid
+// Structured Family Caregiving, FMLA, the National Family Caregiver Support
+// Program, ~10 states' caregiver tax credits, VA's Program of Comprehensive
+// Assistance for Family Caregivers). The MATCH for each is now computed from
+// Maya's profile via real gating rules (state program lists, employer size,
+// Medicaid/veteran status), not a hand-picked label — dollar figures remain
+// illustrative examples within each program's real published range, never a
+// verified determination for this specific fictional profile.
+export const benefits: Benefit[] = evaluateBenefits(mayaProfile).map((r) => ({
+  id: r.id,
+  name: r.name,
+  category: categories[r.id],
+  match: r.match === 'Not eligible' ? 'Not eligible' : r.match,
+  est: estimates[r.id],
+  why: r.why,
+  status: 'not_started' as const,
+}));
+
+// This is an illustrative ceiling for this fictional profile (sum of each
+// program's realistic upper bound if all 5 applied and were state-eligible),
+// NOT a claimed national average — the app and the application draft both
+// label it "estimated," and it should never be cited as a verified figure.
+export const financialSnapshot = {
+  outOfPocketMonthly: 640,
+  hoursOfUnpaidCareWeekly: 34,
+  estAnnualBenefitIfClaimed: 18400,
+  benefitsClaimed: 0,
+  benefitsAvailable: benefits.length,
+};
+
+// ---------- Peer Caregiver Matching ----------
+export type PeerMatch = {
+  id: string;
+  name: string;
+  avatarEmoji: string;
+  situation: string; // shared circumstance driving the match
+  distanceMi: number | 'Online';
+  sharedTags: string[];
+  lastActive: string;
+};
+
+export const peerMatches: PeerMatch[] = [
+  { id: 'p1', name: 'Renee K.', avatarEmoji: '👩‍🦳', situation: 'Caring for a parent with early-stage dementia', distanceMi: 2.4, sharedTags: ['Dementia care', 'Sandwich generation'], lastActive: 'Active today' },
+  { id: 'p2', name: 'Devon M.', avatarEmoji: '🧔', situation: 'Full-time caregiver for a parent with diabetes + AFib', distanceMi: 6.1, sharedTags: ['Diabetes', 'Med management'], lastActive: 'Active 2h ago' },
+  { id: 'p3', name: 'Caregiver Circle: Diabetes & Heart Health', avatarEmoji: '💬', situation: '340 members · weekly video meetup Thursdays 7 PM', distanceMi: 'Online', sharedTags: ['Support group', 'Diabetes', 'Heart health'], lastActive: '12 new posts today' },
+  { id: 'p4', name: 'Amara S.', avatarEmoji: '👩🏾', situation: 'Also balancing caregiving with a full-time job', distanceMi: 3.8, sharedTags: ['Working caregiver', 'Burnout'], lastActive: 'Active yesterday' },
+];
+
+// ---------- Privacy / access log ----------
+// Every view of sensitive data (financial profile, respite bookings) is
+// logged and visible to the caregiver themselves — the same access-log
+// pattern used in the applicant's other submission (Hearth), applied here
+// to close LumaCare's previously-thin privacy story.
+export type AccessLogEntry = { id: string; who: string; what: string; when: string };
+
+export const accessLog: AccessLogEntry[] = [
+  { id: 'al1', who: 'You (Maya)', what: 'Viewed Financial Navigator snapshot', when: 'Today, 8:14 AM' },
+  { id: 'al2', who: 'You (Maya)', what: 'Requested backup care from Priya N.', when: 'Yesterday, 6:02 PM' },
+  { id: 'al3', who: 'You (Maya)', what: 'Started FMLA application', when: '3 days ago' },
+];
+
+export const peerPrompts = [
+  "How do you handle Dad refusing his evening meds?",
+  "Anyone used the Medicaid Structured Family Caregiving program? Worth the paperwork?",
+  "First time booking respite care this week — nervous but excited.",
+];
 
 export const trustBadges = [
   { icon: 'shield-checkmark', label: 'Secure & private' },

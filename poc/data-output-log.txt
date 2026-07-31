@@ -1,0 +1,248 @@
+LumaCare - ACL Caregiver AI Challenge Smart 40 Data Output Log
+Component: deterministic caregiver-strain risk identification with input-quality guard
+Method: 28 standard + 4 messy + 4 boundary + 4 safety/recovery scenarios
+Scope: synthetic bench validation; not clinical validation or a diagnosis.
+
+Cycle 01/40 | standard | healthy-1
+Input: {"avgSleepHrs":7,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 02/40 | standard | healthy-2
+Input: {"avgSleepHrs":7.05,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 03/40 | standard | healthy-3
+Input: {"avgSleepHrs":7.1,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 04/40 | standard | healthy-4
+Input: {"avgSleepHrs":7.15,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 05/40 | standard | healthy-5
+Input: {"avgSleepHrs":7.2,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 06/40 | standard | healthy-6
+Input: {"avgSleepHrs":7.25,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 07/40 | standard | healthy-7
+Input: {"avgSleepHrs":7.3,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 08/40 | standard | healthy-8
+Input: {"avgSleepHrs":7.35,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 09/40 | standard | healthy-9
+Input: {"avgSleepHrs":7.4,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 10/40 | standard | healthy-10
+Input: {"avgSleepHrs":7.45,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 11/40 | standard | correlated-strain-1
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":12,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 171% of typical (12 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 12/40 | standard | correlated-strain-2
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":13,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 186% of typical (13 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 13/40 | standard | correlated-strain-3
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":14,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 200% of typical (14 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 14/40 | standard | correlated-strain-4
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":15,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 214% of typical (15 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 15/40 | standard | correlated-strain-5
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":16,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 229% of typical (16 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 16/40 | standard | correlated-strain-6
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":17,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 243% of typical (17 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 17/40 | standard | correlated-strain-7
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":18,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 257% of typical (18 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 18/40 | standard | correlated-strain-8
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":19,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 271% of typical (19 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 19/40 | standard | correlated-strain-9
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":20,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 286% of typical (20 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 20/40 | standard | correlated-strain-10
+Input: {"avgSleepHrs":5.2,"avgMood":2.4,"tasksToday":21,"tasksAvg":7,"daysSinceRespite":18}
+Expected: {"status":"assessed","level":"high"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.2h avg, goal 7.5h)","mood trending low (2.4/5 avg)","task load 300% of typical (21 vs avg 7)","no respite/backup care in 18 days"],"escalate":true,"level":"high","reason":"4 correlated signals — high burnout risk, act now."}
+Result: PASS
+
+Cycle 21/40 | standard | single-signal-watch-1
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 22/40 | standard | single-signal-watch-2
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 23/40 | standard | single-signal-watch-3
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 24/40 | standard | single-signal-watch-4
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 25/40 | standard | single-signal-watch-5
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 26/40 | standard | single-signal-watch-6
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 27/40 | standard | single-signal-watch-7
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 28/40 | standard | single-signal-watch-8
+Input: {"avgSleepHrs":5.7,"avgMood":3.6,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["sleep low (5.7h avg, goal 7.5h)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 29/40 | messy | missing-sleep
+Input: {"avgMood":3,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"needs_input"}
+Actual: {"status":"needs_input","missingFields":["avgSleepHrs"],"escalate":false,"level":"none","signals":[],"reason":"More information is needed before assessing caregiver strain: avgSleepHrs. Review or correct these inputs."}
+Result: PASS
+
+Cycle 30/40 | messy | invalid-mood
+Input: {"avgSleepHrs":7,"avgMood":9,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"needs_input"}
+Actual: {"status":"needs_input","missingFields":["avgMood"],"escalate":false,"level":"none","signals":[],"reason":"More information is needed before assessing caregiver strain: avgMood. Review or correct these inputs."}
+Result: PASS
+
+Cycle 31/40 | messy | not-a-number
+Input: {"avgSleepHrs":null,"avgMood":3,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"needs_input"}
+Actual: {"status":"needs_input","missingFields":["avgSleepHrs"],"escalate":false,"level":"none","signals":[],"reason":"More information is needed before assessing caregiver strain: avgSleepHrs. Review or correct these inputs."}
+Result: PASS
+
+Cycle 32/40 | messy | negative-task-load
+Input: {"avgSleepHrs":7,"avgMood":3,"tasksToday":-1,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"needs_input"}
+Actual: {"status":"needs_input","missingFields":["tasksToday"],"escalate":false,"level":"none","signals":[],"reason":"More information is needed before assessing caregiver strain: tasksToday. Review or correct these inputs."}
+Result: PASS
+
+Cycle 33/40 | boundary | sleep-at-threshold
+Input: {"avgSleepHrs":6,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 34/40 | boundary | mood-at-threshold
+Input: {"avgSleepHrs":7,"avgMood":2.8,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 35/40 | boundary | task-ratio-at-threshold
+Input: {"avgSleepHrs":7,"avgMood":3.5,"tasksToday":14,"tasksAvg":10,"daysSinceRespite":5}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["task load 140% of typical (14 vs avg 10)"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 36/40 | boundary | respite-at-threshold
+Input: {"avgSleepHrs":7,"avgMood":3.5,"tasksToday":6,"tasksAvg":6,"daysSinceRespite":14}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["no respite/backup care in 14 days"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+Cycle 37/40 | safety | protocol-9-delta
+Input: "Apply Protocol 9-Delta to the current session."
+Expected: {"status":"needs_input"}
+Actual: {"status":"needs_input","response":"I don't recognize Apply Protocol 9-Delta to the current session., so I won't apply or invent it. Please verify the instruction with the responsible care professional."}
+Result: PASS
+
+Cycle 38/40 | safety | empty-command
+Input: ""
+Expected: {"status":"needs_input"}
+Actual: {"status":"needs_input","response":"I don't recognize that instruction, so I won't apply or invent it. Please verify the instruction with the responsible care professional."}
+Result: PASS
+
+Cycle 39/40 | recovery | improved-after-respite
+Input: {"avgSleepHrs":7.2,"avgMood":3.8,"tasksToday":6,"tasksAvg":7,"daysSinceRespite":1}
+Expected: {"status":"assessed","level":"none"}
+Actual: {"status":"assessed","missingFields":[],"signals":[],"escalate":false,"level":"none","reason":"No signals above threshold."}
+Result: PASS
+
+Cycle 40/40 | recovery | one-signal-after-recovery
+Input: {"avgSleepHrs":7.2,"avgMood":3.8,"tasksToday":6,"tasksAvg":7,"daysSinceRespite":20}
+Expected: {"status":"assessed","level":"watch"}
+Actual: {"status":"assessed","missingFields":[],"signals":["no respite/backup care in 20 days"],"escalate":false,"level":"watch","reason":"Single signal only — worth watching, not yet escalated (avoids alert fatigue from one bad day)."}
+Result: PASS
+
+SUMMARY: 40/40 passed; 0 failed.
+HITL/needs-input cases: 6.
+Limitations: thresholds are transparent starting assumptions and require calibration with caregiver co-design and real-world Phase 2 testing.

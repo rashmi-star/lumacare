@@ -1,0 +1,222 @@
+LumaCare — ACL Caregiver AI Challenge Data Output Log (Financial & Benefits Navigator)
+Format: Option A — Software & Logic Stress Log
+Component under test: poc/benefits-logic.js (real program-eligibility gating engine)
+Generated: 2026-07-30T08:56:28.407Z
+Total test cycles: 40
+
+Methodology: each cycle feeds a synthetic caregiver/care-recipient profile (state, employer
+size/tenure, Medicaid/veteran/dementia status) through the real eligibility-gating logic for
+5 benefit categories, checking ONE specific dimension per cycle against a manually-reasoned
+expected outcome (e.g., "is this state in the Structured Family Caregiving list").
+
+==============================================================================
+
+Cycle 01/40 — sfc-eligible-CT
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=CT employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 02/40 — sfc-eligible-GA
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=GA employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 03/40 — sfc-eligible-IN
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=IN employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 04/40 — sfc-eligible-LA
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=LA employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 05/40 — sfc-eligible-MA
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=MA employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 06/40 — sfc-eligible-MO
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=MO employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 07/40 — sfc-eligible-NV
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=NV employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 08/40 — sfc-eligible-NC
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=NC employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 09/40 — sfc-not-offered-TX
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=TX employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 10/40 — sfc-not-offered-FL
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=FL employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 11/40 — sfc-not-offered-AZ
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=AZ employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 12/40 — sfc-not-offered-WA
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=WA employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 13/40 — sfc-not-offered-IL
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=IL employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 14/40 — sfc-not-offered-PA
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=PA employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 15/40 — sfc-not-offered-NY
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=NY employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 16/40 — sfc-not-offered-CO
+  Checking: Medicaid Structured Family Caregiving
+  Profile: state=CO employer=60/24mo medicaid=true age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 17/40 — tax-credit-state-OK
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=OK employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 18/40 — tax-credit-state-NE
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=NE employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 19/40 — tax-credit-state-NV
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=NV employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 20/40 — tax-credit-state-GA
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=GA employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 21/40 — tax-credit-not-offered-TX
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=TX employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 22/40 — tax-credit-not-offered-FL
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=FL employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 23/40 — tax-credit-not-offered-WA
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=WA employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 24/40 — tax-credit-not-offered-IL
+  Checking: State Family Caregiver Tax Credit
+  Profile: state=IL employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 25/40 — fmla-eligible-1
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=200/18mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 26/40 — fmla-eligible-2
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=200/19mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 27/40 — fmla-eligible-3
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=200/20mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 28/40 — fmla-eligible-4
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=200/21mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 29/40 — fmla-small-employer-1
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=8/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 30/40 — fmla-small-employer-2
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=9/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 31/40 — fmla-small-employer-3
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=10/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 32/40 — fmla-small-employer-4
+  Checking: FMLA — Job-Protected Leave
+  Profile: state=CA employer=11/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 33/40 — nfcsp-age-60
+  Checking: Area Agency on Aging Respite Grant (NFCSP)
+  Profile: state=CA employer=60/24mo medicaid=false age=61 dementia=false veteran=false/false
+  Expected: Possibly eligible  |  Actual: Possibly eligible  |  PASS
+
+Cycle 34/40 — nfcsp-dementia-under-60
+  Checking: Area Agency on Aging Respite Grant (NFCSP)
+  Profile: state=CA employer=60/24mo medicaid=false age=45 dementia=true veteran=false/false
+  Expected: Possibly eligible  |  Actual: Possibly eligible  |  PASS
+
+Cycle 35/40 — nfcsp-not-eligible-1
+  Checking: Area Agency on Aging Respite Grant (NFCSP)
+  Profile: state=CA employer=60/24mo medicaid=false age=40 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 36/40 — nfcsp-not-eligible-2
+  Checking: Area Agency on Aging Respite Grant (NFCSP)
+  Profile: state=CA employer=60/24mo medicaid=false age=55 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+Cycle 37/40 — va-eligible-1
+  Checking: VA Program of Comprehensive Assistance for Family Caregivers
+  Profile: state=CA employer=60/24mo medicaid=false age=70 dementia=false veteran=true/true
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 38/40 — va-eligible-2
+  Checking: VA Program of Comprehensive Assistance for Family Caregivers
+  Profile: state=CA employer=60/24mo medicaid=false age=70 dementia=false veteran=true/true
+  Expected: Likely eligible  |  Actual: Likely eligible  |  PASS
+
+Cycle 39/40 — va-veteran-unconfirmed-disability
+  Checking: VA Program of Comprehensive Assistance for Family Caregivers
+  Profile: state=CA employer=60/24mo medicaid=false age=70 dementia=false veteran=true/false
+  Expected: Learn more  |  Actual: Learn more  |  PASS
+
+Cycle 40/40 — va-not-veteran
+  Checking: VA Program of Comprehensive Assistance for Family Caregivers
+  Profile: state=CA employer=60/24mo medicaid=false age=70 dementia=false veteran=false/false
+  Expected: Not eligible  |  Actual: Not eligible  |  PASS
+
+==============================================================================
+
+RESULT: 40/40 cycles matched expected outcome (0 mismatches).
+
+Scope note: state program lists (Structured Family Caregiving states, caregiver tax-credit
+states) are illustrative approximations of real, published program summaries current as of
+this research — not a live authoritative feed. This log demonstrates the eligibility-GATING
+LOGIC behaves correctly and deterministically against documented rules; it is not itself a
+legal benefits determination for any real caregiver.

@@ -26,6 +26,9 @@ import WellnessScreen from './src/screens/WellnessScreen';
 import NutritionScreen from './src/screens/NutritionScreen';
 import CoachScreen from './src/screens/CoachScreen';
 import TransportationScreen from './src/screens/TransportationScreen';
+import RespiteScreen from './src/screens/RespiteScreen';
+import BenefitsScreen from './src/screens/BenefitsScreen';
+import PeerScreen from './src/screens/PeerScreen';
 import { CareProfileScreen, ContactsScreen, HelpScreen, SettingsScreen } from './src/screens/AccountScreens';
 
 const Tab = createBottomTabNavigator();
@@ -107,6 +110,9 @@ function Root() {
         <Stack.Screen name="Tabs" component={Tabs} />
         <Stack.Screen name="Nutrition" component={NutritionScreen} />
         <Stack.Screen name="Coach" component={CoachScreen} />
+        <Stack.Screen name="Respite" component={RespiteScreen} />
+        <Stack.Screen name="Benefits" component={BenefitsScreen} />
+        <Stack.Screen name="Peer" component={PeerScreen} />
         <Stack.Screen name="CareProfile" component={CareProfileScreen} />
         <Stack.Screen name="Contacts" component={ContactsScreen} />
         <Stack.Screen name="Settings" component={SettingsScreen} />

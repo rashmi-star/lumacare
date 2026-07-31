@@ -5,7 +5,7 @@ import { Text } from '../components/Typography';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Screen, Header, Card, SectionTitle, IconBadge, ProgressBar, Button } from '../components/ui';
 import { colors, spacing, radius, font, gradients } from '../theme/theme';
-import { wellness, wellnessTips, caregiver } from '../data/mockData';
+import { wellness, wellnessTips, caregiver, burnoutAlert } from '../data/mockData';
 
 const moods = [
   { emoji: '😀', label: 'Great', v: 5 },
@@ -15,16 +15,44 @@ const moods = [
   { emoji: '😫', label: 'Drained', v: 1 },
 ];
 
-export default function WellnessScreen() {
+export default function WellnessScreen({ navigation }: any) {
   const [mood, setMood] = useState<number | null>(null);
   const [checkedIn, setCheckedIn] = useState(false);
 
   const strainColor =
     wellness.strainScore > 66 ? colors.warning : wellness.strainScore > 40 ? colors.info : colors.success;
 
+  const alertColor = burnoutAlert.level === 'high' ? colors.emergency : burnoutAlert.level === 'elevated' ? colors.warning ?? colors.transport : colors.info ?? colors.coordinator;
+
   return (
     <Screen>
       <Header title="Your Wellness" subtitle={`${caregiver.streakDays}-day check-in streak 🔥`} />
+
+      {/* Predictive burnout alert — reads the trend, not just today */}
+      <Card style={[styles.alertCard, { borderColor: alertColor + '55', backgroundColor: alertColor + '10' }]}>
+        <View style={styles.alertTop}>
+          <IconBadge icon="pulse" color={alertColor} />
+          <View style={{ flex: 1, marginLeft: spacing.md }}>
+            <Text style={[styles.alertKicker, { color: alertColor }]}>
+              {burnoutAlert.level === 'high' ? 'HIGH BURNOUT RISK' : burnoutAlert.level === 'elevated' ? 'ELEVATED BURNOUT RISK' : 'WORTH WATCHING'}
+            </Text>
+            <Text style={styles.alertHeadline}>{burnoutAlert.headline}</Text>
+          </View>
+        </View>
+        {burnoutAlert.signals.map((s) => (
+          <View key={s} style={styles.signalRow}>
+            <Ionicons name="ellipse" size={5} color={alertColor} style={{ marginTop: 7 }} />
+            <Text style={styles.signalText}>{s}</Text>
+          </View>
+        ))}
+        <Button
+          label={burnoutAlert.action.label}
+          color={alertColor}
+          icon="people-circle"
+          onPress={() => navigation?.navigate?.(burnoutAlert.action.route)}
+          style={{ marginTop: spacing.md }}
+        />
+      </Card>
 
       {/* Strain ring */}
       <LinearGradient colors={gradients.wellness} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
@@ -148,4 +176,10 @@ const styles = StyleSheet.create({
   tip: { flexDirection: 'row', alignItems: 'center' },
   tipTitle: { fontSize: font.body, fontWeight: '700', color: colors.text },
   tipBody: { fontSize: font.small, color: colors.textMuted, marginTop: 2, lineHeight: 18 },
+  alertCard: { borderWidth: 1.5 },
+  alertTop: { flexDirection: 'row', alignItems: 'flex-start' },
+  alertKicker: { fontSize: font.tiny, fontWeight: '900', letterSpacing: 0.5 },
+  alertHeadline: { fontSize: font.body, fontWeight: '700', color: colors.text, marginTop: 4, lineHeight: 20 },
+  signalRow: { flexDirection: 'row', marginTop: spacing.sm, paddingLeft: 2 },
+  signalText: { fontSize: font.small, color: colors.textMuted, marginLeft: 8, flex: 1, lineHeight: 18 },
 });
