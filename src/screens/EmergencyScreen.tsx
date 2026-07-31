@@ -4,9 +4,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Text } from '../components/Typography';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Screen, Header, Card, SectionTitle, Button, Divider } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, Button, Separator } from '../components/ui';
 import { colors, spacing, radius, font, gradients } from '../theme/theme';
-import { emergencyGuides, emergencyContacts, patient, EmergencyGuide } from '../data/mockData';
+import { emergencyGuides, emergencyContacts, patient, EmergencyGuide } from '../data/appData';
 
 export default function EmergencyScreen() {
   const [active, setActive] = useState<EmergencyGuide | null>(null);
@@ -38,7 +38,7 @@ export default function EmergencyScreen() {
           <Ionicons name="alert-circle" size={18} color={colors.emergency} />
           <Text style={styles.critTitle}>Responder info for {patient.name}</Text>
         </View>
-        <Divider />
+        <Separator />
         <Info label="Age / Blood type" value={`${patient.age} · ${patient.bloodType}`} />
         <Info label="Conditions" value={patient.conditions.join(', ')} />
         <Info label="Allergies" value={patient.allergies.join(', ')} />
@@ -62,7 +62,7 @@ export default function EmergencyScreen() {
               </View>
               <Ionicons name="call-outline" size={20} color={colors.emergency} />
             </View>
-            {i < emergencyContacts.length - 1 && <Divider />}
+            {i < emergencyContacts.length - 1 && <Separator />}
           </View>
         ))}
         <Button
@@ -130,7 +130,7 @@ function GuideModal({ guide, onClose }: { guide: EmergencyGuide | null; onClose:
   useEffect(() => {
     if (count === null) return;
     if (count <= 0) return;
-    const t = setTimeout(() => setCount((c) => (c ?? 1) - 1), 500); // 2x speed for demo
+    const t = setTimeout(() => setCount((c) => (c ?? 1) - 1), 500);
     return () => clearTimeout(t);
   }, [count]);
 

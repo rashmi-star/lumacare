@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { Text } from '../components/Typography';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Screen, Header, Card, SectionTitle, Pill, Button, ProgressBar, Divider } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, Badge, Button, ProgressBar, Separator } from '../components/ui';
 import { colors, spacing, radius, font, gradients } from '../theme/theme';
-import { meals, substitutions, groceryList as groceryData, hydration, patient } from '../data/mockData';
+import { meals, substitutions, groceryList as groceryData, hydration, patient } from '../data/appData';
 
 export default function NutritionScreen({ navigation }: any) {
   const [water, setWater] = useState(hydration.current);
   const [grocery, setGrocery] = useState(groceryData);
   const [expanded, setExpanded] = useState<string | null>(meals[0].id);
+  const [listSent, setListSent] = useState(false);
 
   const toggleItem = (id: string) =>
     setGrocery((g) => g.map((it) => (it.id === id ? { ...it, have: !it.have } : it)));
@@ -28,7 +30,7 @@ export default function NutritionScreen({ navigation }: any) {
         </View>
         <View style={styles.chipRow}>
           {['Diabetes', 'Hypertension', 'Lactose intolerance'].map((c) => (
-            <Pill key={c} label={c} color={colors.nutrition} />
+            <Badge key={c} label={c} color={colors.nutrition} />
           ))}
         </View>
       </Card>
@@ -56,7 +58,7 @@ export default function NutritionScreen({ navigation }: any) {
         return (
           <Card key={m.id} onPress={() => setExpanded(open ? null : m.id)}>
             <View style={styles.mealHead}>
-              <Text style={{ fontSize: 30 }}>{m.emoji}</Text>
+              <Image source={{ uri: m.image }} style={styles.mealPhoto} contentFit="cover" transition={200} accessibilityLabel={m.name} />
               <View style={{ flex: 1, marginLeft: spacing.md }}>
                 <Text style={styles.mealMeal}>{m.meal.toUpperCase()} · {m.kcal} kcal</Text>
                 <Text style={styles.mealName}>{m.name}</Text>
@@ -67,7 +69,7 @@ export default function NutritionScreen({ navigation }: any) {
               <View style={{ marginTop: spacing.md }}>
                 <View style={styles.chipRow}>
                   {m.tags.map((t) => (
-                    <Pill key={t} label={t} color={colors.nutrition} />
+                    <Badge key={t} label={t} color={colors.nutrition} />
                   ))}
                 </View>
                 <View style={styles.whyBox}>
@@ -91,7 +93,7 @@ export default function NutritionScreen({ navigation }: any) {
               <Text style={styles.subTo}>{s.to}</Text>
             </View>
             <Text style={styles.subWhy}>{s.why}</Text>
-            {i < substitutions.length - 1 && <Divider />}
+            {i < substitutions.length - 1 && <Separator />}
           </View>
         ))}
       </Card>
@@ -110,10 +112,11 @@ export default function NutritionScreen({ navigation }: any) {
           </TouchableOpacity>
         ))}
         <Button
-          label="Send list to grocery delivery"
-          icon="bag-handle"
+          label={listSent ? 'List sent to grocery delivery ✓' : 'Send list to grocery delivery'}
+          icon={listSent ? 'checkmark-circle' : 'bag-handle'}
           color={colors.nutrition}
-          variant="outline"
+          variant={listSent ? 'secondary' : 'outline'}
+          onPress={() => setListSent(true)}
           style={{ marginTop: spacing.md }}
         />
       </Card>
@@ -135,6 +138,7 @@ const styles = StyleSheet.create({
   addWaterText: { color: colors.nutrition, fontWeight: '800', fontSize: font.small, marginTop: 2 },
   kcal: { fontSize: font.small, fontWeight: '700', color: colors.textMuted },
   mealHead: { flexDirection: 'row', alignItems: 'center' },
+  mealPhoto: { width: 56, height: 56, borderRadius: 12, backgroundColor: colors.cardMuted },
   mealMeal: { fontSize: font.tiny, fontWeight: '800', color: colors.nutrition, letterSpacing: 0.4 },
   mealName: { fontSize: font.body, fontWeight: '700', color: colors.text, marginTop: 2 },
   whyBox: { flexDirection: 'row', alignItems: 'flex-start', backgroundColor: colors.nutritionSoft, borderRadius: radius.md, padding: spacing.md, marginTop: spacing.md, gap: 8 },

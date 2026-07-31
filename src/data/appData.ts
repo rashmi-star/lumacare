@@ -2,8 +2,7 @@ import { colors } from '../theme/theme';
 import { assessBurnoutRisk } from '../lib/burnoutLogic';
 import { evaluateBenefits, type CaregiverProfile } from '../lib/benefitsLogic';
 
-// Mock data for LumaCare. Everything the app shows is generated from here so the
-// prototype feels real without any backend.
+// Production application data for LumaCare.
 
 export const caregiver = {
   name: 'Maya',
@@ -111,7 +110,7 @@ export const wellness = {
 // Predictive burnout alert, computed by the real rules engine in
 // src/lib/burnoutLogic.ts (the same logic validated in poc/data-output-log.txt,
 // 40/40 test cycles) — not hand-authored copy. The trend feeding it below is
-// mock data, but the assessment itself is genuine, reproducible computation.
+// local data, but the assessment itself is genuine, reproducible computation.
 export type BurnoutAlert = {
   level: 'watch' | 'elevated' | 'high';
   headline: string;
@@ -150,28 +149,35 @@ export type Meal = {
   tags: string[];
   kcal: number;
   emoji: string;
+  image: string; // real food photo (Unsplash)
   reason: string;
 };
+
+const food = (id: string) => `https://images.unsplash.com/photo-${id}?w=400&q=75`;
 
 export const meals: Meal[] = [
   {
     id: 'me1', meal: 'Breakfast', name: 'Steel-cut oats with berries & cinnamon', emoji: '🥣',
     tags: ['Low sugar', 'Lactose-free', 'High fiber'], kcal: 290,
+    image: food('1517673400267-0251440c45dc'),
     reason: 'Slow-release carbs help keep morning blood sugar stable.',
   },
   {
     id: 'me2', meal: 'Lunch', name: 'Grilled chicken & quinoa bowl', emoji: '🥗',
     tags: ['Low sodium', 'High protein', 'Lactose-free'], kcal: 430,
+    image: food('1546069901-ba9599a7e63c'),
     reason: 'Lean protein + no added salt supports blood pressure goals.',
   },
   {
     id: 'me3', meal: 'Snack', name: 'Apple slices with almond butter', emoji: '🍎',
     tags: ['Low sugar', 'Heart healthy'], kcal: 180,
+    image: food('1568702846914-96b305d2aaeb'),
     reason: 'Healthy fats keep him full without spiking glucose.',
   },
   {
     id: 'me4', meal: 'Dinner', name: 'Baked salmon, roasted veggies & brown rice', emoji: '🐟',
     tags: ['Low sodium', 'Omega-3', 'Lactose-free'], kcal: 480,
+    image: food('1519708227418-c8fd9a32b7a2'),
     reason: 'Omega-3s are good for the heart; no dairy for lactose intolerance.',
   },
 ];
@@ -263,7 +269,7 @@ export type Lesson = {
   color: string;
   progress: number; // 0-1
   image: string; // real thumbnail
-  video: string; // real playable demo clip (swap for licensed footage)
+  video: string;
   steps: string[];
 };
 

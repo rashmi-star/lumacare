@@ -8,6 +8,8 @@ import {
   StyleProp,
   ScrollView,
 } from 'react-native';
+import { Image } from 'expo-image';
+import { LinearGradient } from 'expo-linear-gradient';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from './Typography';
@@ -109,10 +111,10 @@ export function SectionTitle({ children, action }: { children: React.ReactNode; 
   );
 }
 
-export function Pill({ label, color = colors.primary, soft }: { label: string; color?: string; soft?: string }) {
+export function Badge({ label, color = colors.primary, soft }: { label: string; color?: string; soft?: string }) {
   return (
-    <View style={[styles.pill, { backgroundColor: soft ?? color + '18' }]}>
-      <Text style={[styles.pillText, { color }]}>{label}</Text>
+    <View style={[styles.badge, { backgroundColor: soft ?? color + '14', borderColor: color + '30' }]}>
+      <Text style={[styles.badgeText, { color }]}>{label}</Text>
     </View>
   );
 }
@@ -121,32 +123,48 @@ export function Button({
   label,
   onPress,
   color = colors.primary,
-  variant = 'solid',
+  variant = 'default',
   icon,
   style,
+  disabled = false,
 }: {
   label: string;
   onPress?: () => void;
   color?: string;
-  variant?: 'solid' | 'outline' | 'ghost';
+  variant?: 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive';
   icon?: keyof typeof Ionicons.glyphMap;
   style?: StyleProp<ViewStyle>;
+  disabled?: boolean;
 }) {
-  const isSolid = variant === 'solid';
+  const isDefault = variant === 'default';
   const isOutline = variant === 'outline';
+  const isDestructive = variant === 'destructive';
+  const foreground = isDestructive ? colors.white : isDefault ? colors.white : color;
+  const background = isDestructive
+    ? colors.destructive
+    : isDefault
+      ? color
+      : variant === 'secondary'
+        ? colors.secondary
+        : variant === 'ghost'
+          ? 'transparent'
+          : colors.card;
   return (
     <TouchableOpacity
       activeOpacity={0.85}
       onPress={onPress}
+      disabled={disabled}
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled }}
       style={[
         styles.btn,
         {
-          backgroundColor: isSolid ? color : isOutline ? 'transparent' : color + '14',
-          borderColor: color,
-          borderWidth: isOutline ? 1.5 : 0,
+          backgroundColor: background,
+          borderColor: isOutline ? colors.border : 'transparent',
+          borderWidth: 1,
         },
+        disabled && styles.btnDisabled,
         style,
       ]}
     >
@@ -154,13 +172,39 @@ export function Button({
         <Ionicons
           name={icon}
           size={18}
-          color={isSolid ? colors.white : color}
+          color={foreground}
           style={{ marginRight: 8 }}
           importantForAccessibility="no-hide-descendants"
         />
       ) : null}
-      <Text style={[styles.btnText, { color: isSolid ? colors.white : color }]}>{label}</Text>
+      <Text style={[styles.btnText, { color: foreground }]}>{label}</Text>
     </TouchableOpacity>
+  );
+}
+
+export function PhotoBanner({
+  source,
+  title,
+  subtitle,
+  imagePosition = 'center',
+}: {
+  source: React.ComponentProps<typeof Image>['source'];
+  title: string;
+  subtitle: string;
+  imagePosition?: React.ComponentProps<typeof Image>['contentPosition'];
+}) {
+  return (
+    <View style={styles.photoBanner}>
+      <Image source={source} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition={imagePosition} />
+      <LinearGradient
+        colors={['rgba(5,47,52,0.02)', 'rgba(5,47,52,0.82)']}
+        style={StyleSheet.absoluteFill}
+      />
+      <View style={styles.photoBannerCopy}>
+        <Text style={styles.photoBannerTitle}>{title}</Text>
+        <Text style={styles.photoBannerSubtitle}>{subtitle}</Text>
+      </View>
+    </View>
   );
 }
 
@@ -170,7 +214,7 @@ export function IconBadge({ icon, color, size = 44 }: { icon: keyof typeof Ionic
   // screen-reader stop next to the text that already carries the meaning.
   return (
     <View
-      style={[styles.iconBadge, { backgroundColor: color + '18', width: size, height: size, borderRadius: size / 3 }]}
+      style={[styles.iconBadge, { backgroundColor: color + '14', width: size, height: size, borderRadius: size * 0.28 }]}
       accessible={false}
       importantForAccessibility="no-hide-descendants"
     >
@@ -187,32 +231,32 @@ export function ProgressBar({ value, color = colors.primary, track }: { value: n
   );
 }
 
-export function Divider() {
+export function Separator() {
   return <View style={styles.divider} />;
 }
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: colors.bg },
-  scroll: { alignItems: 'center', paddingBottom: 48 },
+  scroll: { alignItems: 'center', paddingBottom: 128 },
   content: { width: '100%', maxWidth: layout.contentMax, padding: spacing.lg },
   menuBtn: {
     width: 44,
     height: 44,
-    borderRadius: 14,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.card,
     borderWidth: 1,
     borderColor: colors.border,
   },
-  menuBtnPressed: { backgroundColor: colors.primarySoft, borderColor: colors.primary + '55', transform: [{ scale: 0.96 }] },
+  menuBtnPressed: { backgroundColor: colors.secondary, borderColor: colors.borderStrong, transform: [{ scale: 0.98 }] },
   header: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.lg },
-  headerTitle: { fontSize: font.h1, fontWeight: '800', color: colors.text, letterSpacing: -0.5 },
+  headerTitle: { fontSize: font.h1, fontWeight: '800', color: colors.text, letterSpacing: -0.8 },
   headerSub: { fontSize: font.body, color: colors.textMuted, marginTop: 2 },
   card: {
     backgroundColor: colors.card,
     borderRadius: radius.lg,
-    padding: spacing.lg,
+    padding: 18,
     marginBottom: spacing.md,
     borderWidth: 1,
     borderColor: colors.border,
@@ -222,21 +266,35 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginTop: spacing.sm,
-    marginBottom: spacing.sm,
+    marginTop: spacing.xl,
+    marginBottom: spacing.md,
   },
-  sectionTitle: { fontSize: font.h3, fontWeight: '700', color: colors.text },
-  pill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.pill, alignSelf: 'flex-start' },
-  pillText: { fontSize: font.tiny, fontWeight: '700' },
+  sectionTitle: { fontSize: font.h3, fontWeight: '700', color: colors.text, letterSpacing: -0.2 },
+  badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: radius.sm, alignSelf: 'flex-start', borderWidth: 1 },
+  badgeText: { fontSize: font.tiny, fontWeight: '700' },
   btn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 14,
+    minHeight: 48,
+    paddingVertical: 12,
     paddingHorizontal: 18,
-    borderRadius: radius.md,
+    borderRadius: radius.sm,
+    alignSelf: 'stretch',
   },
-  btnText: { fontSize: font.body, fontWeight: '700' },
+  btnDisabled: { opacity: 0.45 },
+  btnText: { flexShrink: 1, fontSize: font.body, fontWeight: '700', textAlign: 'center' },
+  photoBanner: {
+    minHeight: 190,
+    borderRadius: radius.lg,
+    overflow: 'hidden',
+    justifyContent: 'flex-end',
+    marginBottom: spacing.md,
+    backgroundColor: colors.primary,
+  },
+  photoBannerCopy: { padding: spacing.lg, paddingTop: 64 },
+  photoBannerTitle: { color: colors.white, fontSize: font.h2, fontWeight: '800', letterSpacing: -0.5 },
+  photoBannerSubtitle: { color: 'rgba(255,255,255,0.88)', fontSize: font.small, lineHeight: 18, marginTop: 4, maxWidth: 520 },
   iconBadge: { alignItems: 'center', justifyContent: 'center' },
   track: { height: 8, borderRadius: 999, overflow: 'hidden', width: '100%' },
   fill: { height: '100%', borderRadius: 999 },

@@ -1,86 +1,93 @@
 // LumaCare design system.
-// Palette: warm, human, health-grade — deep teal primary with coral / sage /
-// soft-blue accents on a warm-white ground (no cold grey).
+// Calm healthcare palette inspired by the reference: deep teal actions,
+// sea-glass surfaces, pale aqua backgrounds, and coral only for urgency.
 
-const base = {
-  teal: '#2A9D8F', // primary
-  tealDeep: '#1F8073',
-  blue: '#4F9DDE', // secondary
-  blueDeep: '#3E8FCF',
-  coral: '#F28482', // accent
-  coralDeep: '#E24C41',
-  sage: '#7CBF8E', // success
-  sageDeep: '#3FA06E',
-  amber: '#E6A23C', // derived accent for transport
-  amberDeep: '#DFA23C',
-  ink: '#24323D', // text — dark slate
+const slate = {
+  50: '#F8FAFC',
+  100: '#F1F5F9',
+  200: '#E2E8F0',
+  300: '#CBD5E1',
+  400: '#94A3B8',
+  500: '#64748B',
+  600: '#475569',
+  700: '#334155',
+  800: '#1E293B',
+  900: '#0F172A',
+};
+
+const teal = {
+  50: '#F0FDFA',
+  100: '#DDF7F5',
+  200: '#BDEDE7',
+  500: '#2AA7B2',
+  600: '#168C9A',
+  700: '#117681',
+  800: '#0B5E68',
 };
 
 export const colors = {
-  // Semantic tokens
-  background: '#FAFBFC',
-  foreground: base.ink,
+  // Neutral semantic tokens
+  background: '#FFFFFF',
+  foreground: slate[900],
   card: '#FFFFFF',
-  cardForeground: base.ink,
-  primary: base.teal,
+  cardForeground: slate[900],
+  primary: teal[600],
   primaryForeground: '#FFFFFF',
-  secondary: '#EAF1F0',
-  secondaryForeground: base.ink,
-  muted: '#F3F6F7',
-  mutedForeground: '#5E7079',
-  accent: '#EAF1F0',
-  destructive: base.coralDeep,
-  ring: base.teal,
-  input: '#E7ECEF',
+  secondary: slate[100],
+  secondaryForeground: slate[900],
+  muted: slate[100],
+  mutedForeground: slate[500],
+  accent: slate[100],
+  destructive: '#F05A6E',
+  ring: teal[600],
+  input: slate[200],
 
   // App aliases
-  brand: base.teal,
-  primarySoft: '#E6F4F2',
-  bg: '#FAFBFC',
-  cardMuted: '#F3F6F7',
-  border: '#E7ECEF',
-  borderStrong: '#D6DEE3',
-  text: base.ink,
-  textMuted: '#5E7079',
-  textFaint: '#93A2AA',
+  brand: teal[700],
+  primarySoft: teal[100],
+  bg: '#F5F8F8',
+  cardMuted: '#F1F6F6',
+  border: '#E6EDED',
+  borderStrong: '#CFDEDE',
+  text: slate[900],
+  textMuted: slate[500],
+  textFaint: slate[400],
   white: '#FFFFFF',
 
-  // Feature accents
-  wellness: '#E86F6D',
-  wellnessSoft: '#FDECEC',
-  emergency: base.coralDeep,
-  emergencySoft: '#FDECEA',
-  nutrition: base.sageDeep,
-  nutritionSoft: '#E9F6EE',
-  coordinator: base.blueDeep,
-  coordinatorSoft: '#E9F2FB',
-  coach: base.teal,
-  coachSoft: '#E6F4F2',
-  transport: base.amberDeep,
-  transportSoft: '#FBF1DE',
+  // Product areas share the teal language from the reference.
+  wellness: teal[600],
+  wellnessSoft: teal[50],
+  emergency: '#F05A6E',
+  emergencySoft: '#FFF1F3',
+  nutrition: teal[600],
+  nutritionSoft: teal[50],
+  coordinator: teal[600],
+  coordinatorSoft: teal[50],
+  coach: teal[600],
+  coachSoft: teal[50],
+  transport: teal[600],
+  transportSoft: teal[50],
 
-  // Status
-  success: base.sageDeep,
-  warning: base.amberDeep,
-  danger: base.coralDeep,
-  info: base.blueDeep,
+  // Status colors appear only when they communicate state.
+  success: '#16A34A',
+  warning: '#D88A2D',
+  danger: '#F05A6E',
+  info: teal[600],
 };
 
 export const gradients = {
-  brand: ['#26A092', '#3B8FC9'] as const,
-  hero: ['#26A092', '#3B8FC9'] as const, // teal → soft blue
-  wellness: ['#F0908E', '#E1615F'] as const,
-  emergency: ['#EC6A60', '#D63A30'] as const,
-  nutrition: ['#6FBF90', '#43A06E'] as const,
-  coordinator: ['#5FA8E0', '#3E8FCF'] as const,
-  coach: ['#33AA9B', '#1F8073'] as const,
-  transport: ['#ECB65C', '#DFA23C'] as const,
+  brand: [teal[700], teal[500]] as const,
+  hero: [teal[800], teal[500]] as const,
+  sidebar: ['#FFFFFF', teal[50]] as const,
+  wellness: [teal[700], teal[500]] as const,
+  emergency: ['#D94158', '#F05A6E'] as const,
+  nutrition: [teal[700], teal[500]] as const,
+  coordinator: [teal[700], teal[500]] as const,
+  coach: [teal[700], teal[500]] as const,
+  transport: [teal[700], teal[500]] as const,
 };
 
-// Max readable content width so wide screens don't stretch the layout.
 export const layout = { contentMax: 760 };
-
-// At/above this width the sidebar can dock; below it collapses to an overlay drawer.
 export const WIDE_BREAKPOINT = 900;
 export const SIDEBAR_W = 288;
 
@@ -93,36 +100,40 @@ export const spacing = {
   xxl: 32,
 };
 
-// Friendly, rounded — warmer than shadcn's tight corners.
+// Tighter, more editorial corners — the large radii read as playful/cartoonish.
 export const radius = {
-  sm: 8,
-  md: 12,
-  lg: 18,
-  xl: 24,
+  sm: 6,
+  md: 8,
+  lg: 12,
+  xl: 16,
   pill: 999,
 };
 
+// Wider ramp — headings carry more presence, body stays quiet. Real hierarchy
+// comes from size contrast, not just weight.
 export const font = {
-  h1: 28,
-  h2: 22,
-  h3: 17,
+  h1: 30,
+  h2: 24,
+  h3: 18,
   body: 15,
   small: 13,
   tiny: 11,
 };
 
 export const shadow = {
+  // Restrained, neutral elevation — definition comes from the hairline border,
+  // not a colored glow. This reads more premium than a soft teal halo.
   card: {
-    shadowColor: '#24323D',
-    shadowOpacity: 0.05,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 5 },
-    elevation: 2,
+    shadowColor: '#0F172A',
+    shadowOpacity: 0.04,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 3 },
+    elevation: 1,
   },
   soft: {
-    shadowColor: '#24323D',
-    shadowOpacity: 0.04,
-    shadowRadius: 8,
+    shadowColor: '#0F172A',
+    shadowOpacity: 0.03,
+    shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },
     elevation: 1,
   },

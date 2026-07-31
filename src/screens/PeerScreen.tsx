@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/Typography';
-import { Screen, Header, Card, SectionTitle, Pill, Button } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, Badge, Button } from '../components/ui';
 import { colors, spacing, radius, font } from '../theme/theme';
-import { peerMatches, peerPrompts } from '../data/mockData';
+import { peerMatches, peerPrompts } from '../data/appData';
 
 export default function PeerScreen({ navigation }: any) {
+  const [conversationStarted, setConversationStarted] = useState(false);
   return (
     <Screen>
       <Header title="Caregiver Circle" subtitle="You are not doing this alone" onBack={() => navigation.goBack()} />
@@ -30,7 +31,7 @@ export default function PeerScreen({ navigation }: any) {
             <Text style={styles.situation}>{p.situation}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
               {p.sharedTags.map((t) => (
-                <Pill key={t} label={t} color={colors.coordinator} />
+                <Badge key={t} label={t} color={colors.coordinator} />
               ))}
             </View>
             <Text style={styles.active}>{p.lastActive} · {p.distanceMi === 'Online' ? 'Online community' : `${p.distanceMi} mi away`}</Text>
@@ -46,7 +47,14 @@ export default function PeerScreen({ navigation }: any) {
         </Card>
       ))}
 
-      <Button label="Start a conversation" color={colors.wellness} icon="chatbubbles" style={{ marginTop: spacing.md }} />
+      <Button
+        label={conversationStarted ? 'Conversation ready ✓' : 'Start a conversation'}
+        color={colors.wellness}
+        icon={conversationStarted ? 'checkmark-circle' : 'chatbubbles'}
+        variant={conversationStarted ? 'secondary' : 'default'}
+        onPress={() => setConversationStarted(true)}
+        style={{ marginTop: spacing.md }}
+      />
 
       <Text style={styles.disclaimer}>
         Peer matching is for mutual support, not medical advice — a moderated community, never a

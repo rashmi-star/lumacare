@@ -3,16 +3,16 @@ import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/Typography';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Screen, Header, Card, SectionTitle, IconBadge, ProgressBar, Button } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, IconBadge, ProgressBar, Button, PhotoBanner } from '../components/ui';
 import { colors, spacing, radius, font, gradients } from '../theme/theme';
-import { wellness, wellnessTips, caregiver, burnoutAlert } from '../data/mockData';
+import { wellness, wellnessTips, caregiver, burnoutAlert } from '../data/appData';
 
-const moods = [
-  { emoji: '😀', label: 'Great', v: 5 },
-  { emoji: '🙂', label: 'Good', v: 4 },
-  { emoji: '😐', label: 'Okay', v: 3 },
-  { emoji: '😟', label: 'Low', v: 2 },
-  { emoji: '😫', label: 'Drained', v: 1 },
+const moods: { icon: keyof typeof Ionicons.glyphMap; label: string; v: number }[] = [
+  { icon: 'happy-outline', label: 'Great', v: 5 },
+  { icon: 'happy-outline', label: 'Good', v: 4 },
+  { icon: 'remove-circle-outline', label: 'Okay', v: 3 },
+  { icon: 'sad-outline', label: 'Low', v: 2 },
+  { icon: 'sad-outline', label: 'Drained', v: 1 },
 ];
 
 export default function WellnessScreen({ navigation }: any) {
@@ -26,7 +26,13 @@ export default function WellnessScreen({ navigation }: any) {
 
   return (
     <Screen>
-      <Header title="Your Wellness" subtitle={`${caregiver.streakDays}-day check-in streak 🔥`} />
+      <Header title="Your Wellness" subtitle={`${caregiver.streakDays}-day check-in streak`} />
+      <PhotoBanner
+        source={require('../../assets/features/home-caregiver-hero.png')}
+        title="A pause is part of the care plan"
+        subtitle="Your wellbeing is a care outcome too. LumaCare watches workload trends so you do not have to."
+        imagePosition="center"
+      />
 
       {/* Predictive burnout alert — reads the trend, not just today */}
       <Card style={[styles.alertCard, { borderColor: alertColor + '55', backgroundColor: alertColor + '10' }]}>
@@ -84,8 +90,8 @@ export default function WellnessScreen({ navigation }: any) {
                   style={[styles.mood, mood === m.v && { backgroundColor: colors.wellnessSoft, borderColor: colors.wellness }]}
                   onPress={() => setMood(m.v)}
                 >
-                  <Text style={{ fontSize: 26 }}>{m.emoji}</Text>
-                  <Text style={styles.moodLbl}>{m.label}</Text>
+                  <Ionicons name={m.icon} size={24} color={mood === m.v ? colors.wellness : colors.textMuted} />
+                  <Text style={[styles.moodLbl, mood === m.v && { color: colors.wellness, fontWeight: '700' }]}>{m.label}</Text>
                 </TouchableOpacity>
               ))}
             </View>
@@ -94,13 +100,14 @@ export default function WellnessScreen({ navigation }: any) {
               color={colors.wellness}
               icon="checkmark-circle"
               onPress={() => setCheckedIn(true)}
+              disabled={!mood}
               style={{ marginTop: spacing.lg, opacity: mood ? 1 : 0.5 }}
             />
           </>
         ) : (
           <View style={styles.doneBox}>
             <Ionicons name="checkmark-circle" size={40} color={colors.wellness} />
-            <Text style={styles.doneTitle}>Thanks for checking in 💚</Text>
+            <Text style={styles.doneTitle}>Thanks for checking in</Text>
             <Text style={styles.doneSub}>
               I noticed your energy is lower than usual. I've tailored today's suggestions to help you recharge.
             </Text>

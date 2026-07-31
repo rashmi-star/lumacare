@@ -3,9 +3,9 @@ import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/Typography';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Screen, Header, Card, SectionTitle, Pill, Button, IconBadge, Divider } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, Badge, Button, IconBadge, Separator } from '../components/ui';
 import { colors, spacing, radius, font, gradients } from '../theme/theme';
-import { rides, rideOptions, savedPlaces, patient } from '../data/mockData';
+import { rides, rideOptions, savedPlaces, patient } from '../data/appData';
 
 export default function TransportationScreen() {
   const [selected, setSelected] = useState<string | null>(null);
@@ -59,7 +59,7 @@ export default function TransportationScreen() {
               <Text style={styles.tripLabel}>FROM</Text>
               <Text style={styles.tripValue}>Home · 412 Willow Lane</Text>
             </TouchableOpacity>
-            <Divider />
+            <Separator />
             <TouchableOpacity style={styles.tripField}>
               <Text style={styles.tripLabel}>TO</Text>
               <Text style={styles.tripValue}>Riverside Family Medicine</Text>
@@ -135,7 +135,7 @@ export default function TransportationScreen() {
             <Text style={styles.tripCardTitle}>{r.purpose}</Text>
             <Text style={styles.tripCardSub}>{r.when} · to {r.to}</Text>
           </View>
-          <Pill
+          <Badge
             label={r.status === 'scheduled' ? 'Confirmed' : 'Requested'}
             color={r.status === 'scheduled' ? colors.success : colors.warning}
           />
@@ -157,7 +157,7 @@ export default function TransportationScreen() {
               </View>
               <Ionicons name="chevron-forward" size={18} color={colors.textFaint} />
             </TouchableOpacity>
-            {i < savedPlaces.length - 1 && <Divider />}
+            {i < savedPlaces.length - 1 && <Separator />}
           </View>
         ))}
       </Card>

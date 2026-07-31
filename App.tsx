@@ -6,15 +6,15 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { View, useWindowDimensions, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { useFonts } from 'expo-font';
 import {
-  useFonts,
-  PlusJakartaSans_300Light,
-  PlusJakartaSans_400Regular,
-  PlusJakartaSans_500Medium,
-  PlusJakartaSans_600SemiBold,
-  PlusJakartaSans_700Bold,
-  PlusJakartaSans_800ExtraBold,
-} from '@expo-google-fonts/plus-jakarta-sans';
+  Lexend_300Light,
+  Lexend_400Regular,
+  Lexend_500Medium,
+  Lexend_600SemiBold,
+  Lexend_700Bold,
+} from '@expo-google-fonts/lexend';
+import { Sora_700Bold, Sora_800ExtraBold } from '@expo-google-fonts/sora';
 
 import { colors, WIDE_BREAKPOINT } from './src/theme/theme';
 import { navigationRef } from './src/navigation/navRef';
@@ -30,6 +30,8 @@ import RespiteScreen from './src/screens/RespiteScreen';
 import BenefitsScreen from './src/screens/BenefitsScreen';
 import PeerScreen from './src/screens/PeerScreen';
 import { CareProfileScreen, ContactsScreen, HelpScreen, SettingsScreen } from './src/screens/AccountScreens';
+import SplashScreen from './src/screens/SplashScreen';
+import OnboardingScreen from './src/screens/OnboardingScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createNativeStackNavigator();
@@ -55,32 +57,48 @@ function Tabs() {
         tabBarStyle: isWide
           ? { display: 'none' }
           : {
-              backgroundColor: colors.card,
-              borderTopColor: colors.border,
-              height: 86,
+              position: 'absolute',
+              left: 16,
+              right: 16,
+              bottom: 16,
+              height: 72,
               paddingTop: 8,
-              paddingBottom: 28,
+              paddingBottom: 8,
+              backgroundColor: 'rgba(255,255,255,0.98)',
+              borderTopWidth: 1,
+              borderWidth: 1,
+              borderColor: colors.border,
+              borderRadius: 18,
+              boxShadow: '0 8px 24px rgba(15,23,42,0.10)',
+              overflow: 'hidden',
             },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '700' },
+        tabBarItemStyle: {
+          borderRadius: 22,
+          marginHorizontal: 2,
+        },
+        tabBarLabelStyle: { fontSize: 10, fontWeight: '700', marginTop: 1 },
         tabBarIcon: ({ color, size, focused }) => {
-          if (route.name === 'Emergency') {
-            return (
-              <View
-                style={{
-                  width: 44,
-                  height: 44,
-                  borderRadius: 22,
-                  backgroundColor: focused ? colors.emergency : colors.emergencySoft,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginTop: -4,
-                }}
-              >
-                <Ionicons name="medkit" size={22} color={focused ? '#fff' : colors.emergency} />
-              </View>
-            );
-          }
-          return <Ionicons name={tabIcons[route.name]} size={size} color={color} />;
+          const isEmergency = route.name === 'Emergency';
+          const iconColor = isEmergency ? colors.emergency : color;
+          return (
+            <View
+              style={{
+                width: 38,
+                height: 38,
+                borderRadius: 19,
+                backgroundColor: focused
+                  ? isEmergency
+                    ? colors.emergencySoft
+                    : colors.primarySoft
+                  : 'transparent',
+                alignItems: 'center',
+                justifyContent: 'center',
+                transform: [{ translateY: focused ? -2 : 0 }],
+              }}
+            >
+              <Ionicons name={tabIcons[route.name]} size={focused ? 22 : Math.min(size, 20)} color={iconColor} />
+            </View>
+          );
         },
       })}
     >
@@ -124,14 +142,27 @@ function Root() {
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = React.useState(true);
+  const [showOnboarding, setShowOnboarding] = React.useState(true);
+  const isMobileCapture =
+    process.env.EXPO_OS === 'web' &&
+    typeof window !== 'undefined' &&
+    window.location.search.includes('capture=mobile');
   const [fontsLoaded] = useFonts({
-    PlusJakartaSans_300Light,
-    PlusJakartaSans_400Regular,
-    PlusJakartaSans_500Medium,
-    PlusJakartaSans_600SemiBold,
-    PlusJakartaSans_700Bold,
-    PlusJakartaSans_800ExtraBold,
+    Lexend_300Light,
+    Lexend_400Regular,
+    Lexend_500Medium,
+    Lexend_600SemiBold,
+    Lexend_700Bold,
+    Sora_700Bold,
+    Sora_800ExtraBold,
   });
+
+  React.useEffect(() => {
+    if (!fontsLoaded) return;
+    const timer = setTimeout(() => setShowSplash(false), 2400);
+    return () => clearTimeout(timer);
+  }, [fontsLoaded]);
 
   if (!fontsLoaded) {
     return (
@@ -141,12 +172,44 @@ export default function App() {
     );
   }
 
+  if (showSplash) {
+    return (
+      <CaptureSurface mobile={isMobileCapture}>
+        <SplashScreen />
+      </CaptureSurface>
+    );
+  }
+
+  if (showOnboarding) {
+    return (
+      <CaptureSurface mobile={isMobileCapture}>
+        <SafeAreaProvider>
+          <StatusBar style="light" />
+          <OnboardingScreen forceMobile={isMobileCapture} onComplete={() => setShowOnboarding(false)} />
+        </SafeAreaProvider>
+      </CaptureSurface>
+    );
+  }
+
   return (
-    <SafeAreaProvider>
-      <NavigationContainer ref={navigationRef} theme={navTheme}>
-        <StatusBar style="dark" />
-        <Root />
-      </NavigationContainer>
-    </SafeAreaProvider>
+    <CaptureSurface mobile={isMobileCapture}>
+      <SafeAreaProvider>
+        <NavigationContainer ref={navigationRef} theme={navTheme}>
+          <StatusBar style="dark" />
+          <Root />
+        </NavigationContainer>
+      </SafeAreaProvider>
+    </CaptureSurface>
+  );
+}
+
+function CaptureSurface({ children, mobile }: { children: React.ReactNode; mobile: boolean }) {
+  if (!mobile) return <>{children}</>;
+  return (
+    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#E5E7EB' }}>
+      <View style={{ width: 390, height: 844, overflow: 'hidden', backgroundColor: colors.bg }}>
+        {children}
+      </View>
+    </View>
   );
 }

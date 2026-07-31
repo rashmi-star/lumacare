@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/Typography';
-import { Screen, Header, Card, SectionTitle, IconBadge, Pill, Button } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, IconBadge, Badge, Button, PhotoBanner } from '../components/ui';
 import { colors, spacing, radius, font } from '../theme/theme';
-import { backupCaregivers, respiteBookings, respiteNeed, burnoutAlert, type BackupCaregiver } from '../data/mockData';
+import { backupCaregivers, respiteBookings, respiteNeed, burnoutAlert, type BackupCaregiver } from '../data/appData';
 import { rankMatches } from '../lib/respiteMatchLogic';
 
 const typeColor: Record<BackupCaregiver['type'], string> = {
@@ -34,6 +34,12 @@ export default function RespiteScreen({ navigation }: any) {
   return (
     <Screen>
       <Header title="Backup Care" subtitle="Book someone you trust — before you hit empty" onBack={() => navigation.goBack()} />
+      <PhotoBanner
+        source={require('../../assets/lumacare-splash.png')}
+        title="Trusted care. Real breathing room."
+        subtitle="Choose vetted support that fits Dad's needs and your schedule."
+        imagePosition="center"
+      />
 
       <Card style={styles.why}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -76,8 +82,8 @@ export default function RespiteScreen({ navigation }: any) {
               </View>
               <View style={{ flex: 1, marginLeft: spacing.md }}>
                 <Text style={styles.name}>{c.name}</Text>
-                <Pill label={c.type} color={typeColor[c.type]} />
-                <Pill label={outcomeLabel[m.outcome]} color={isStrong ? colors.wellness : colors.textFaint} />
+                <Badge label={c.type} color={typeColor[c.type]} />
+                <Badge label={outcomeLabel[m.outcome]} color={isStrong ? colors.wellness : colors.textFaint} />
                 <Text style={styles.meta}>
                   {c.rating.toFixed(1)} ★ {c.reviews > 0 ? `(${c.reviews})` : ''} · {c.distanceMi} mi · {c.hourlyRate}
                 </Text>
@@ -88,7 +94,7 @@ export default function RespiteScreen({ navigation }: any) {
             <Button
               label={booked === c.id ? 'Requested ✓' : isStrong ? 'Request this time' : 'Request anyway'}
               color={typeColor[c.type]}
-              variant={booked === c.id || !isStrong ? 'outline' : 'solid'}
+              variant={booked === c.id || !isStrong ? 'outline' : 'default'}
               icon={booked === c.id ? 'checkmark' : 'calendar'}
               onPress={() => setBooked(c.id)}
               style={{ marginTop: spacing.md }}

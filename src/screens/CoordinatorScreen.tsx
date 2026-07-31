@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/Typography';
-import { Screen, Header, Card, SectionTitle, Pill, Button, IconBadge, Divider } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, Badge, Button, IconBadge, Separator } from '../components/ui';
 import { colors, spacing, radius, font } from '../theme/theme';
 import {
   medications as medsData,
@@ -10,7 +10,7 @@ import {
   appointments,
   observations as obsData,
   doctorSummary,
-} from '../data/mockData';
+} from '../data/appData';
 
 const typeMeta: Record<string, { icon: string; color: string }> = {
   med: { icon: 'medkit', color: colors.emergency },
@@ -60,7 +60,7 @@ export default function CoordinatorScreen() {
                 color={m.taken ? colors.success : colors.textFaint}
               />
             </TouchableOpacity>
-            {i < meds.length - 1 && <Divider />}
+            {i < meds.length - 1 && <Separator />}
           </View>
         ))}
       </Card>
@@ -87,7 +87,7 @@ export default function CoordinatorScreen() {
                   color={it.done ? colors.success : colors.textFaint}
                 />
               </TouchableOpacity>
-              {i < schedule.length - 1 && <Divider />}
+              {i < schedule.length - 1 && <Separator />}
             </View>
           );
         })}
@@ -103,7 +103,7 @@ export default function CoordinatorScreen() {
             <Text style={styles.apptTitle}>{a.title}</Text>
             <Text style={styles.apptLoc}>{a.location}</Text>
           </View>
-          {a.needsRide && <Pill label="Ride booked" color={colors.transport} />}
+          {a.needsRide && <Badge label="Ride booked" color={colors.transport} />}
         </Card>
       ))}
 
@@ -124,7 +124,7 @@ export default function CoordinatorScreen() {
             </Text>
           </TouchableOpacity>
         </View>
-        <Divider />
+        <Separator />
         {obs.map((o, i) => (
           <View key={o.id} style={styles.obsRow}>
             {o.flagged && <View style={styles.flag} />}

@@ -3,10 +3,10 @@ import { View, StyleSheet, TouchableOpacity, Modal, Image, ScrollView } from 're
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/Typography';
 import { LinearGradient } from 'expo-linear-gradient';
-import { Screen, Header, Card, SectionTitle, Pill, ProgressBar } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, Badge, ProgressBar } from '../components/ui';
 import { LessonVideo } from '../components/LessonVideo';
 import { colors, spacing, radius, font, gradients, shadow } from '../theme/theme';
-import { lessons, Lesson } from '../data/mockData';
+import { lessons, Lesson } from '../data/appData';
 
 const categories = ['All', 'Mobility', 'Dementia care', 'Daily care', 'Medication'];
 
@@ -45,7 +45,7 @@ export default function CoachScreen({ navigation }: any) {
             <Ionicons name="play" size={26} color="#fff" />
           </View>
           <View style={styles.featuredMeta}>
-            <Pill label={featured.category} color="#fff" soft="rgba(255,255,255,0.25)" />
+            <Badge label={featured.category} color="#fff" soft="rgba(255,255,255,0.25)" />
             <Text style={styles.featuredTitle}>{featured.title}</Text>
             <View style={styles.rowCenter}>
               <Ionicons name="play-circle" size={14} color="#fff" />
@@ -97,7 +97,7 @@ export default function CoachScreen({ navigation }: any) {
             </View>
           </View>
           <View style={{ flex: 1, marginLeft: spacing.md }}>
-            <Pill label={l.category} color={l.color} />
+            <Badge label={l.category} color={l.color} />
             <Text style={styles.lessonTitle} numberOfLines={2}>{l.title}</Text>
             <View style={styles.lessonMeta}>
               <Ionicons name="time-outline" size={13} color={colors.textMuted} />
@@ -134,13 +134,13 @@ function LessonModal({ lesson, onClose }: { lesson: Lesson | null; onClose: () =
             <TouchableOpacity style={styles.closeVideo} onPress={onClose}>
               <Ionicons name="close" size={22} color="#fff" />
             </TouchableOpacity>
-            <View style={styles.demoTag}>
-              <Text style={styles.demoTagText}>DEMO FOOTAGE</Text>
+            <View style={styles.lessonTag}>
+              <Text style={styles.lessonTagText}>GUIDED LESSON</Text>
             </View>
           </View>
 
           <ScrollView contentContainerStyle={{ padding: spacing.xl, paddingTop: spacing.lg }}>
-            <Pill label={lesson.category} color={lesson.color} />
+            <Badge label={lesson.category} color={lesson.color} />
             <Text style={styles.mTitle}>{lesson.title}</Text>
             <Text style={styles.mCat}>{lesson.duration} · AI-narrated · {lesson.steps.length} steps</Text>
 
@@ -218,8 +218,8 @@ const styles = StyleSheet.create({
   modalCard: { backgroundColor: colors.card, borderTopLeftRadius: radius.xl, borderTopRightRadius: radius.xl, overflow: 'hidden', maxHeight: '92%' },
   videoBox: { width: '100%', height: 220, backgroundColor: '#000' },
   closeVideo: { position: 'absolute', top: 14, right: 14, width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(15,23,42,0.55)', alignItems: 'center', justifyContent: 'center' },
-  demoTag: { position: 'absolute', top: 16, left: 16, backgroundColor: 'rgba(15,23,42,0.6)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
-  demoTagText: { color: '#fff', fontSize: 9, fontWeight: '800', letterSpacing: 0.6 },
+  lessonTag: { position: 'absolute', top: 16, left: 16, backgroundColor: 'rgba(15,23,42,0.6)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
+  lessonTagText: { color: '#fff', fontSize: 9, fontWeight: '800', letterSpacing: 0.6 },
   mTitle: { fontSize: font.h2, fontWeight: '800', color: colors.text, marginTop: spacing.sm, letterSpacing: -0.3 },
   mCat: { fontSize: font.small, color: colors.textMuted, marginTop: 3 },
   voiceRow: { flexDirection: 'row', alignItems: 'center', marginTop: spacing.lg, marginBottom: spacing.sm },

@@ -1,10 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Text } from '../components/Typography';
-import { Screen, Header, Card, SectionTitle, IconBadge, Pill, Button } from '../components/ui';
+import { Screen, Header, Card, SectionTitle, IconBadge, Badge, Button } from '../components/ui';
 import { colors, spacing, radius, font } from '../theme/theme';
-import { benefits, financialSnapshot, accessLog, type Benefit } from '../data/mockData';
+import { benefits, financialSnapshot, accessLog, type Benefit } from '../data/appData';
 
 const matchColor: Record<Benefit['match'], string> = {
   'Likely eligible': colors.nutrition,
@@ -20,6 +20,7 @@ const statusLabel: Record<Benefit['status'], string> = {
 };
 
 export default function BenefitsScreen({ navigation }: any) {
+  const [started, setStarted] = useState<Set<string>>(new Set());
   const money = (n: number) => `$${n.toLocaleString()}`;
 
   return (
@@ -53,18 +54,19 @@ export default function BenefitsScreen({ navigation }: any) {
             <View style={{ flex: 1 }}>
               <Text style={styles.name}>{b.name}</Text>
               <View style={{ flexDirection: 'row', marginTop: 6, gap: 6 }}>
-                <Pill label={b.match} color={matchColor[b.match]} />
-                <Pill label={b.category} color={colors.textMuted} soft={colors.cardMuted} />
+                <Badge label={b.match} color={matchColor[b.match]} />
+                <Badge label={b.category} color={colors.textMuted} soft={colors.cardMuted} />
               </View>
             </View>
             <Text style={styles.est}>{b.est}</Text>
           </View>
           <Text style={styles.why2}>{b.why}</Text>
           <Button
-            label={statusLabel[b.status]}
+            label={started.has(b.id) ? 'Application opened ✓' : statusLabel[b.status]}
             color={b.status === 'submitted' ? colors.nutrition : colors.coordinator}
-            variant={b.status === 'submitted' ? 'outline' : 'solid'}
-            icon={b.status === 'submitted' ? 'checkmark' : 'document-text'}
+            variant={b.status === 'submitted' || started.has(b.id) ? 'outline' : 'default'}
+            icon={b.status === 'submitted' || started.has(b.id) ? 'checkmark' : 'document-text'}
+            onPress={() => setStarted((current) => new Set(current).add(b.id))}
             style={{ marginTop: spacing.md }}
           />
         </Card>

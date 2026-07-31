@@ -3,8 +3,8 @@ import { Linking, Pressable, StyleSheet, Switch, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Text } from '../components/Typography';
-import { Button, Card, Header, IconBadge, Pill, Screen, SectionTitle } from '../components/ui';
-import { caregiver, emergencyContacts, patient } from '../data/mockData';
+import { Badge, Button, Card, Header, IconBadge, Screen, SectionTitle } from '../components/ui';
+import { caregiver, emergencyContacts, patient } from '../data/appData';
 import { colors, font, radius, spacing } from '../theme/theme';
 
 function DetailRow({ icon, label, value }: { icon: keyof typeof Ionicons.glyphMap; label: string; value: string }) {
@@ -31,7 +31,7 @@ export function CareProfileScreen({ navigation }: any) {
         <View style={{ flex: 1 }}>
           <Text style={styles.name}>{patient.name}</Text>
           <Text style={styles.meta}>{patient.age} years old · {patient.bloodType}</Text>
-          <Pill label={`Cared for by ${caregiver.name}`} color={colors.primary} />
+          <Badge label={`Cared for by ${caregiver.name}`} color={colors.primary} />
         </View>
       </Card>
 
